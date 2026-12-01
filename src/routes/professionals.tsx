@@ -4,18 +4,18 @@ import type { ReactNode } from "react";
 import { btnPrimary, btnSecondary, Section } from "../components/ui-kit";
 import heroImg from "../assets/clinical-team-review.jpg";
 
-export const Route = createFileRoute("/profesionales")({
+export const Route = createFileRoute("/professionals")({
   head: () => ({
     meta: [
-      { title: "Profesionales sanitarios · NeuroActiva" },
+      { title: "Profesionales sanitarios · VibraVital" },
       { name: "description", content: "Metodología clínica, criterios de derivación y contacto interdisciplinar para profesionales sanitarios." },
-      { property: "og:title", content: "Profesionales sanitarios · NeuroActiva" },
+      { property: "og:title", content: "Profesionales sanitarios · VibraVital" },
       { property: "og:description", content: "Derivación de pacientes y metodología clínica." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Profesionales,
+  component: Professionals,
 });
 
 function Feature({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
@@ -41,7 +41,7 @@ const steps = [
   ["Seguimiento", "Informes periódicos y coordinación con su equipo."],
 ];
 
-function Profesionales() {
+function Professionals() {
   return (
     <>
       <section className="bg-secondary">
@@ -51,8 +51,8 @@ function Profesionales() {
             <h1 className="mt-5 text-4xl font-bold leading-tight md:text-5xl">Ejercicio terapéutico basado en la evidencia, en coordinación con usted.</h1>
             <p className="mt-6 max-w-xl text-xl text-secondary-foreground">Continuidad asistencial para pacientes neurológicos y oncológicos tras la fase hospitalaria, con objetivos funcionales medibles.</p>
             <div className="mt-10 flex flex-col gap-5 sm:flex-row">
-              <Link to="/solicitar" search={{ perfil: "derivacion" }} className={btnPrimary}>Derivar un paciente</Link>
-              <a href="mailto:clinica@neuroactiva.es" className={btnSecondary}>Contacto clínico</a>
+              <Link to="/appointment" search={{ profile: "referral" }} className={btnPrimary}>Derivar un paciente</Link>
+              <a href="mailto:clinica@vibravital.es" className={btnSecondary}>Contacto clínico</a>
             </div>
           </div>
           <img src={heroImg} alt="Neuróloga y fisioterapeuta revisando juntas el informe de un paciente" width={1280} height={960} fetchPriority="high" className="aspect-[4/3] w-full rounded-3xl object-cover" />
@@ -120,7 +120,7 @@ function Profesionales() {
         <div className="rounded-[2rem] bg-primary p-10 text-primary-foreground md:p-14">
           <h2 className="text-3xl font-bold md:text-4xl">¿Tiene un paciente que podría beneficiarse?</h2>
           <p className="mt-4 max-w-2xl text-xl">Respondemos a todas las derivaciones en menos de 48 horas laborables.</p>
-          <Link to="/solicitar" search={{ perfil: "derivacion" }} className="mt-8 inline-flex min-h-16 items-center rounded-2xl bg-card px-8 text-xl font-bold text-primary hover:bg-accent">Iniciar derivación →</Link>
+          <Link to="/appointment" search={{ profile: "referral" }} className="mt-8 inline-flex min-h-16 items-center rounded-2xl bg-card px-8 text-xl font-bold text-primary hover:bg-accent">Iniciar derivación →</Link>
         </div>
       </section>
     </>

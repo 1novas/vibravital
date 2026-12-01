@@ -7,9 +7,9 @@ import doctorImg from "../assets/clinical-team-review.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "NeuroActiva · Bienvenida" },
+      { title: "VibraVital · Bienvenida" },
       { name: "description", content: "Gimnasio neurológico y centro de neurorrehabilitación. Elige si eres paciente, familiar o profesional sanitario." },
-      { property: "og:title", content: "NeuroActiva · Bienvenida" },
+      { property: "og:title", content: "VibraVital · Bienvenida" },
       { property: "og:description", content: "Gimnasio neurológico y centro de neurorrehabilitación." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function Choice({ to, title, text, img }: { to: "/pacientes" | "/profesionales"; title: string; text: string; img: string }) {
+function Choice({ to, title, text, img }: { to: "/patients" | "/professionals"; title: string; text: string; img: string }) {
   return (
     <Link to={to} className="group block overflow-hidden rounded-3xl border-2 border-border bg-card hover:border-primary">
       <img src={img} alt="" width={1280} height={960} loading="lazy" className="aspect-[16/9] w-full object-cover" />
@@ -33,7 +33,7 @@ function Choice({ to, title, text, img }: { to: "/pacientes" | "/profesionales";
 
 const trust = [
   ["+15 años", "acompañando a pacientes"],
-  ["Equipo sanitario", "fisioterapeutas y especialistas en ejercicio"],
+  ["Equipo especializado en ejercicio terapéutico", "licenciados en Ciencias de la Actividad Física y el Deporte"],
   ["Centro 100% accesible", "sin escalones y con baño adaptado"],
   ["En contacto con tu médico", "informes periódicos de evolución"],
 ];
@@ -66,8 +66,8 @@ function Index() {
         <h2 className="text-3xl font-bold md:text-4xl">¿Quién eres?</h2>
         <p className="mt-4 text-xl text-muted-foreground">Elige una opción y te mostraremos solo lo que necesitas.</p>
         <div className="mt-10 grid gap-8 md:grid-cols-2">
-          <Choice to="/pacientes" img={neuroImg} title="Soy paciente, familiar o cuidador" text="Información clara sobre la recuperación, cómo trabajamos y cómo empezar." />
-          <Choice to="/profesionales" img={doctorImg} title="Soy profesional sanitario" text="Metodología clínica, criterios de derivación y contacto profesional." />
+          <Choice to="/patients" img={neuroImg} title="Soy paciente, familiar o cuidador" text="Información clara sobre la recuperación, cómo trabajamos y cómo empezar." />
+          <Choice to="/professionals" img={doctorImg} title="Soy profesional sanitario" text="Metodología clínica, criterios de derivación y contacto profesional." />
         </div>
       </section>
       <Testimonials />

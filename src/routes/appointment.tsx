@@ -2,26 +2,26 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { btnPrimary, btnSecondary } from "../components/ui-kit";
 
-export const Route = createFileRoute("/solicitar")({
-  validateSearch: (s: Record<string, unknown>): { perfil?: string } =>
-    typeof s["perfil"] === "string" ? { perfil: s["perfil"] } : {},
+export const Route = createFileRoute("/appointment")({
+  validateSearch: (s: Record<string, unknown>): { profile?: string } =>
+    typeof s["profile"] === "string" ? { profile: s["profile"] } : {},
   head: () => ({
     meta: [
-      { title: "Solicitar cita · NeuroActiva" },
+      { title: "Solicitar cita · VibraVital" },
       { name: "description", content: "Solicita una valoración inicial, una sesión de seguimiento o una consulta profesional en pocos pasos." },
-      { property: "og:title", content: "Solicitar cita · NeuroActiva" },
+      { property: "og:title", content: "Solicitar cita · VibraVital" },
       { property: "og:description", content: "Solicita tu cita en pocos pasos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Solicitar,
+  component: Appointment,
 });
 
-const PERFILES = ["Paciente o familiar", "Derivación médica"];
-const SESIONES = ["Valoración inicial", "Sesión de seguimiento", "Consulta profesional"];
-const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
-const FRANJAS = ["Mañana (8:00 – 12:00)", "Mediodía (12:00 – 16:00)", "Tarde (16:00 – 20:00)"];
+const PROFILES = ["Paciente o familiar", "Derivación médica"];
+const SESSIONS = ["Valoración inicial", "Sesión de seguimiento", "Consulta profesional"];
+const DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+const TIME_SLOTS = ["Mañana (8:00 – 12:00)", "Mediodía (12:00 – 16:00)", "Tarde (16:00 – 20:00)"];
 
 function Option({ label, selected, onClick }: { label: string; selected: boolean; onClick: () => void }) {
   return (
@@ -46,29 +46,29 @@ function Field({ id, label, value, onChange, type = "text", required = true }: {
   );
 }
 
-function Solicitar() {
-  const { perfil: p } = Route.useSearch();
+function Appointment() {
+  const { profile: initialProfile } = Route.useSearch();
   const [step, setStep] = useState(0);
-  const [perfil, setPerfil] = useState(p === "derivacion" ? PERFILES[1]! : "");
-  const [sesion, setSesion] = useState("");
-  const [dia, setDia] = useState("");
-  const [franja, setFranja] = useState("");
-  const [c, setC] = useState({ nombre: "", telefono: "", email: "", centro: "", notas: "" });
+  const [profile, setProfile] = useState(initialProfile === "referral" ? PROFILES[1]! : "");
+  const [session, setSession] = useState("");
+  const [day, setDay] = useState("");
+  const [timeSlot, setTimeSlot] = useState("");
+  const [contact, setContact] = useState({ name: "", phone: "", email: "", center: "", notes: "" });
   const [done, setDone] = useState(false);
-  const medico = perfil === PERFILES[1];
+  const isProfessional = profile === PROFILES[1];
 
   const titles = ["¿Quién solicita la cita?", "¿Qué tipo de sesión necesitas?", "¿Qué día y hora prefieres?", "Tus datos de contacto"];
-  const canNext = [!!perfil, !!sesion, !!dia && !!franja, !!c.nombre && !!c.telefono][step];
+  const canNext = [!!profile, !!session, !!day && !!timeSlot, !!contact.name && !!contact.phone][step];
 
   if (done) {
-    const rows: [string, string][] = [["Perfil", perfil], ["Sesión", sesion], ["Preferencia", `${dia}, ${franja}`], [medico ? "Profesional" : "Nombre", c.nombre], ["Teléfono", c.telefono]];
-    if (c.email) rows.push(["Correo", c.email]);
-    if (c.centro) rows.push(["Centro", c.centro]);
+    const rows: [string, string][] = [["Perfil", profile], ["Sesión", session], ["Preferencia", `${day}, ${timeSlot}`], [isProfessional ? "Profesional" : "Nombre", contact.name], ["Teléfono", contact.phone]];
+    if (contact.email) rows.push(["Correo", contact.email]);
+    if (contact.center) rows.push(["Centro", contact.center]);
     return (
       <div className="mx-auto max-w-2xl px-5 py-16">
         <div role="status" className="rounded-3xl border-2 border-primary bg-card p-8 md:p-12">
           <h1 className="text-4xl font-bold">Solicitud recibida</h1>
-          <p className="mt-4 text-xl text-muted-foreground">Gracias, {c.nombre}. Te llamaremos en un máximo de 48 horas laborables para confirmar la cita.</p>
+          <p className="mt-4 text-xl text-muted-foreground">Gracias, {contact.name}. Te llamaremos en un máximo de 48 horas laborables para confirmar la cita.</p>
           <dl className="mt-8 divide-y divide-border text-lg">
             {rows.map(([k, v]) => <div key={k} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]"><dt className="font-bold">{k}</dt><dd>{v}</dd></div>)}
           </dl>
@@ -84,20 +84,20 @@ function Solicitar() {
       <div className="mt-3 h-3 rounded-full bg-muted" aria-hidden><div className="h-3 rounded-full bg-primary" style={{ width: `${(step + 1) * 25}%` }} /></div>
       <h1 className="mt-8 text-4xl font-bold leading-tight">{titles[step]}</h1>
       <form className="mt-10" onSubmit={(e) => { e.preventDefault(); if (!canNext) return; if (step < 3) setStep(step + 1); else setDone(true); }}>
-        {step === 0 && <Group label="Perfil">{PERFILES.map((x) => <Option key={x} label={x} selected={perfil === x} onClick={() => setPerfil(x)} />)}</Group>}
-        {step === 1 && <Group label="Tipo de sesión">{SESIONES.map((x) => <Option key={x} label={x} selected={sesion === x} onClick={() => setSesion(x)} />)}</Group>}
+        {step === 0 && <Group label="Perfil">{PROFILES.map((x) => <Option key={x} label={x} selected={profile === x} onClick={() => setProfile(x)} />)}</Group>}
+        {step === 1 && <Group label="Tipo de sesión">{SESSIONS.map((x) => <Option key={x} label={x} selected={session === x} onClick={() => setSession(x)} />)}</Group>}
         {step === 2 && (
           <div className="grid gap-10">
-            <div><p className="mb-4 text-xl font-bold">Día</p><Group label="Día"><div className="grid grid-cols-2 gap-4">{DIAS.map((x) => <Option key={x} label={x} selected={dia === x} onClick={() => setDia(x)} />)}</div></Group></div>
-            <div><p className="mb-4 text-xl font-bold">Franja horaria</p><Group label="Franja horaria">{FRANJAS.map((x) => <Option key={x} label={x} selected={franja === x} onClick={() => setFranja(x)} />)}</Group></div>
+            <div><p className="mb-4 text-xl font-bold">Día</p><Group label="Día"><div className="grid grid-cols-2 gap-4">{DAYS.map((x) => <Option key={x} label={x} selected={day === x} onClick={() => setDay(x)} />)}</div></Group></div>
+            <div><p className="mb-4 text-xl font-bold">Franja horaria</p><Group label="Franja horaria">{TIME_SLOTS.map((x) => <Option key={x} label={x} selected={timeSlot === x} onClick={() => setTimeSlot(x)} />)}</Group></div>
           </div>
         )}
         {step === 3 && (
           <div className="grid gap-6">
-            <Field id="nombre" label={medico ? "Nombre del profesional" : "Nombre y apellidos"} value={c.nombre} onChange={(v) => setC({ ...c, nombre: v })} />
-            <Field id="telefono" type="tel" label="Teléfono" value={c.telefono} onChange={(v) => setC({ ...c, telefono: v })} />
-            <Field id="email" type="email" label="Correo electrónico" required={false} value={c.email} onChange={(v) => setC({ ...c, email: v })} />
-            {medico && <Field id="centro" label="Centro sanitario" required={false} value={c.centro} onChange={(v) => setC({ ...c, centro: v })} />}
+            <Field id="name" label={isProfessional ? "Nombre del profesional" : "Nombre y apellidos"} value={contact.name} onChange={(v) => setContact({ ...contact, name: v })} />
+            <Field id="phone" type="tel" label="Teléfono" value={contact.phone} onChange={(v) => setContact({ ...contact, phone: v })} />
+            <Field id="email" type="email" label="Correo electrónico" required={false} value={contact.email} onChange={(v) => setContact({ ...contact, email: v })} />
+            {isProfessional && <Field id="center" label="Centro sanitario" required={false} value={contact.center} onChange={(v) => setContact({ ...contact, center: v })} />}
           </div>
         )}
         <div className="mt-12 flex flex-col-reverse gap-5 sm:flex-row sm:justify-between">
