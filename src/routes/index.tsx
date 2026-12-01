@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Testimonials } from "../components/testimonials";
 import welcomeImg from "../assets/welcome-center.jpg";
 import neuroImg from "../assets/neuro-rehab-session.jpg";
 import doctorImg from "../assets/clinical-team-review.jpg";
@@ -69,12 +70,7 @@ function Index() {
           <Choice to="/profesionales" img={doctorImg} title="Soy profesional sanitario" text="Metodología clínica, criterios de derivación y contacto profesional." />
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-5">
-        <blockquote className="rounded-3xl bg-secondary p-10 md:p-14">
-          <p className="text-2xl leading-relaxed text-secondary-foreground md:text-3xl">“Después del ictus pensé que no volvería a caminar sola. Aquí me han devuelto la confianza.”</p>
-          <footer className="mt-6 text-lg font-bold">Carmen, 67 años · paciente</footer>
-        </blockquote>
-      </section>
+      <Testimonials />
     </>
   );
 }
