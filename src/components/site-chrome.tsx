@@ -29,7 +29,7 @@ export function SiteFooter() {
           <img src="/favicon.ico" alt="" width={28} height={28} className="h-7 w-7 rounded-md" />
           VibraVital · Gimnasio y neurorrehabilitación
         </p>
-        <p>Calle del Olmo 12, 28010 Madrid · 910 000 000 · hola@vibravital.es</p>
+        <p>Calle Paulina Harriet, 6, 47006 Valladolid · 616 82 80 42 · hola@vibravital.es</p>
       </div>
     </footer>
   );

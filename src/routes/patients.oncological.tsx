@@ -70,7 +70,7 @@ function OncologicalPatients() {
       </Section>
       <Section title="Dónde y cuándo">
         <div className="grid gap-6 md:grid-cols-2">
-          <Card title="Dirección"><p>Calle del Olmo 12, 28010 Madrid</p><p>Metro Alonso Martínez · Parking a 50 m</p><p className="mt-2 font-bold text-foreground">910 000 000</p></Card>
+          <Card title="Dirección"><p>Calle Paulina Harriet, 6, 47006 Valladolid</p><p className="mt-2 font-bold text-foreground">616 82 80 42</p></Card>
           <Card title="Horario"><p>Lunes a viernes: 8:00 – 20:00</p><p>Sábados: 9:00 – 13:00</p><p>Domingos y festivos: cerrado</p></Card>
         </div>
       </Section>
