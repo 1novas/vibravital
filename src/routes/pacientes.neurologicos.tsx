@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { btnPrimary, Card, Section } from "../components/ui-kit";
+import heroImg from "../assets/neuro-rehab-session.jpg";
 
 export const Route = createFileRoute("/pacientes/neurologicos")({
   head: () => ({
@@ -32,10 +33,13 @@ function Pacientes() {
   return (
     <>
       <section className="bg-accent">
-        <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-2">
+          <div>
           <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-5xl">Recupera movimiento y confianza, paso a paso.</h1>
           <p className="mt-6 max-w-2xl text-xl text-accent-foreground">Un gimnasio pensado para personas con problemas neurológicos. Te acompañamos a ti y a tu familia.</p>
           <Link to="/solicitar" className={`${btnPrimary} mt-10`}>Solicitar valoración inicial</Link>
+          </div>
+          <img src={heroImg} alt="Fisioterapeuta acompañando a un paciente durante un ejercicio de equilibrio en barras paralelas" width={1280} height={960} fetchPriority="high" className="aspect-[4/3] w-full rounded-3xl object-cover" />
         </div>
       </section>
       <Section title="¿Qué es un gimnasio neurológico?">
@@ -56,6 +60,13 @@ function Pacientes() {
             </li>
           ))}
         </ol>
+      </Section>
+      <Section title="Te ayudamos con todo lo demás">
+        <div className="grid gap-6 md:grid-cols-3">
+          <Card title="Transporte adaptado">Te ayudamos a organizar un transporte adaptado para venir al centro y volver a casa.</Card>
+          <Card title="Contacto con tu médico">Si nos das permiso, hablamos con tu médico de referencia para coordinar tu recuperación.</Card>
+          <Card title="Informes periódicos">Preparamos informes de tu evolución para ti, tu familia y tus médicos.</Card>
+        </div>
       </Section>
       <Section title="Dónde y cuándo">
         <div className="grid gap-6 md:grid-cols-2">
