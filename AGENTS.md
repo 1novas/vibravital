@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Frontend-only: all data is mocked in route files and the booking wizard keeps state locally (useState); no backend by request.
+- Shared header/footer live in src/components/site-chrome.tsx, rendered from __root.tsx.
