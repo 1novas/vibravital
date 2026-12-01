@@ -1,12 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { btnPrimary, Card, Section } from "../components/ui-kit";
 
-export const Route = createFileRoute("/pacientes")({
+export const Route = createFileRoute("/pacientes/neurologicos")({
   head: () => ({
     meta: [
-      { title: "Pacientes y familias · NeuroActiva" },
+      { title: "Pacientes neurológicos · NeuroActiva" },
       { name: "description", content: "Ejercicio adaptado para recuperar autonomía tras un ictus, con Parkinson, esclerosis múltiple o daño cerebral." },
-      { property: "og:title", content: "Pacientes y familias · NeuroActiva" },
+      { property: "og:title", content: "Pacientes neurológicos · NeuroActiva" },
       { property: "og:description", content: "Ejercicio adaptado para recuperar autonomía." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
